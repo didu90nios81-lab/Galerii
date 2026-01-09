@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://1qmi7tqiuxah"]
+
+[ext_resource type="Script" uid="uid://7i835efwjror" path="res://scenes/Main.gd" id="1_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://cmeegu3vj7ldg" path="res://scenes/player.tscn" id="2_c01mt"]
+[ext_resource type="PackedScene" uid="uid://ccbyfu3m5rd6t" path="res://scenes/companion.tscn" id="3_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://bhr3vttw0h1tk" path="res://scenes/FolderNode.tscn" id="4_jlsqs"]
+[ext_resource type="PackedScene" uid="uid://ms5l8nohs6vc" path="res://scenes/GalleryOverlay.tscn" id="5_q8u5g"]
+[ext_resource type="PackedScene" uid="uid://dt5655w5x83u0" path="res://scenes/VideoGallery.tscn" id="6_c01mt"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_vcsgt")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.31431654, 0.31431592, 0.31431618, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_c01mt")]
+position = Vector2(640, 600)
+
+[node name="Companion" parent="." instance=ExtResource("3_nxtc6")]
+position = Vector2(640, 650)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="FolderBersama" parent="." groups=["folders"] instance=ExtResource("4_jlsqs")]
+position = Vector2(300, 200)
+folder_color = Color(1, 0.6039216, 0.61960787, 1)
+
+[node name="FolderSendiri" parent="." groups=["folders"] instance=ExtResource("4_jlsqs")]
+position = Vector2(600, 200)
+folder_id = "gambarsendiri"
+folder_name = "Foto Sendiri"
+folder_color = Color(1, 0.7019608, 0.7294118, 1)
+
+[node name="FolderMasak" parent="." groups=["folders"] instance=ExtResource("4_jlsqs")]
+position = Vector2(900, 200)
+folder_id = "masak"
+folder_name = "Masak"
+folder_color = Color(1, 0.8745098, 0.7294118, 1)
+
+[node name="FolderGambar" parent="." groups=["folders"] instance=ExtResource("4_jlsqs")]
+position = Vector2(450, 450)
+folder_id = "gambar"
+folder_name = "Lain-Lain"
+folder_color = Color(0.7294118, 1, 0.7882353, 1)
+
+[node name="FolderVideo" parent="." groups=["folders"] instance=ExtResource("4_jlsqs")]
+position = Vector2(750, 450)
+folder_id = "video"
+folder_name = "Video"
+folder_type = "video"
+folder_color = Color(0.7294118, 0.88235295, 1, 1)
+
+[node name="GalleryOverlay" parent="." instance=ExtResource("5_q8u5g")]
+
+[node name="VideoGallery" parent="." instance=ExtResource("6_c01mt")]

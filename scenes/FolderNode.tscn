@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhr3vttw0h1tk"]
+
+[ext_resource type="Script" uid="uid://iqfjycpvbt4s" path="res://scenes/FolderNode.gd" id="1_lykd2"]
+
+[sub_resource type="Gradient" id="Gradient_mhxhv"]
+offsets = PackedFloat32Array(0, 0.52040815, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0.23529412)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lykd2"]
+gradient = SubResource("Gradient_mhxhv")
+width = 120
+height = 120
+fill = 1
+fill_from = Vector2(0, 0.043209877)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s5wr3"]
+radius = 87.0
+
+[node name="FolderNode" type="Area2D"]
+script = ExtResource("1_lykd2")
+
+[node name="GlowSprite" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_lykd2")
+
+[node name="IconLabel" type="Label" parent="."]
+offset_left = -33.0
+offset_top = -41.0
+offset_right = 33.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 48
+text = "📸"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="."]
+offset_top = 80.0
+offset_right = 40.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_top = 110.0
+offset_right = 60.0
+offset_bottom = 133.0
+theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "Tekan E"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_s5wr3")
